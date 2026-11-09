@@ -4,4 +4,6 @@ After=network-online.target
 
 [Service]
 Type=oneshot
+# Wait 2 min so a catch-up run after boot starts once login/network have settled
+ExecStartPre=/usr/bin/sleep 120
 ExecStart=%h/.local/bin/spotlight-download 4
