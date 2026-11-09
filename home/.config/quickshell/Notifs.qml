@@ -18,7 +18,9 @@ Singleton {
 
     onCenterOpenChanged: if (centerOpen) { unread = 0; toasts = []; }
 
-    function hideToast(n) { toasts = toasts.filter(t => t !== n); }
+    // `t &&` drops entries whose Notification was already destroyed (they read as
+    // null); handing a destroyed object to the Repeater segfaults Qt.
+    function hideToast(n) { toasts = toasts.filter(t => t && t !== n); }
     function dismiss(n) { hideToast(n); n.dismiss(); }
     function clearAll() {
         toasts = [];
@@ -58,13 +60,17 @@ Singleton {
 
         onNotification: n => {
             n.tracked = true;
+            // The app (or a replacement) can close it while it's still a banner:
+            // remove it from `toasts` before the object is destroyed.
+            const id = n.id;
+            n.closed.connect(() => { root.toasts = root.toasts.filter(t => t && t.id !== id); });
             const a = Object.assign({}, root.arrived);
             a[n.id] = Date.now();
             root.arrived = a;
             if (root.centerOpen) return;
             root.unread++;
             if (!root.dnd || n.urgency === NotificationUrgency.Critical)
-                root.toasts = [n, ...root.toasts.filter(t => t.id !== n.id)].slice(0, 4);
+                root.toasts = [n, ...root.toasts.filter(t => t && t.id !== n.id)].slice(0, 4);
         }
     }
 }
