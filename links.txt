@@ -31,6 +31,8 @@
 .config/opencode/tui.jsonc
 .config/opencode/package.json
 .config/opencode/plugins/herdr-agent-state.js
+.gitconfig
+.config/Code/User/keybindings.json
 
 # Scripts
 .local/bin/auto-update.sh

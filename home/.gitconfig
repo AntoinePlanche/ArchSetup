@@ -1,0 +1,11 @@
+[credential]
+	helper = 
+	helper = /usr/bin/git-credential-manager
+	credentialStore = secretservice
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+[init]
+	defaultBranch = main
+[user]
+	email = antoineplanche86@gmail.com
+	name = Antoine Planche
