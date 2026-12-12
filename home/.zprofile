@@ -1,6 +1,6 @@
 
-# Kiro CLI pre block. Keep at the top of this file.
-[[ -f "${HOME}/.local/share/kiro-cli/shell/zprofile.pre.zsh" ]] && builtin source "${HOME}/.local/share/kiro-cli/shell/zprofile.pre.zsh"
+# Added by Kiro CLI
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;; esac
 
 # ~/.zprofile — read once by login shells. SDDM starts Hyprland through a zsh
 # login shell, so everything exported here reaches the whole desktop session
@@ -19,5 +19,3 @@ export AWS_DEFAULT_REGION="us-west-2"
 [[ -f ~/.config/zsh/local.zprofile ]] && source ~/.config/zsh/local.zprofile
 
 
-# Kiro CLI post block. Keep at the bottom of this file.
-[[ -f "${HOME}/.local/share/kiro-cli/shell/zprofile.post.zsh" ]] && builtin source "${HOME}/.local/share/kiro-cli/shell/zprofile.post.zsh"

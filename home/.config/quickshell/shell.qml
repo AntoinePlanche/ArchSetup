@@ -75,8 +75,8 @@ ShellRoot {
                 name: "power"
                 actions: [
                     { label: "Lock", glyph: "󰌾", command: ["hyprlock"] },
-                    { label: "Restart", glyph: "󰜉", command: ["systemctl", "reboot"] },
-                    { label: "Shut Down", glyph: "󰐥", color: "#ff6961", command: ["systemctl", "poweroff"] }
+                    { label: "Restart", glyph: "󰜉", command: ["sh", "-c", "$HOME/.local/bin/power-action reboot"] },
+                    { label: "Shut Down", glyph: "󰐥", color: "#ff6961", command: ["sh", "-c", "$HOME/.local/bin/power-action poweroff"] }
                 ]
             }
 

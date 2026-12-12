@@ -7,4 +7,10 @@ if [[ -z $entry ]]; then
     notify-send -u critical "Restart into Windows" "No Windows Boot Manager entry in the UEFI boot menu."
     exit 1
 fi
-sudo -n efibootmgr --bootnext "$entry" >/dev/null && systemctl reboot
+# Warn instead of failing silently while an update blocks shutdown; check before
+# setting BootNext so a later ordinary restart doesn't land in Windows by surprise
+"$HOME/.local/bin/power-action" check "Restart into Windows" || exit 1
+sudo -n efibootmgr --bootnext "$entry" >/dev/null || exit 1
+if ! "$HOME/.local/bin/power-action" reboot "Restart into Windows"; then
+    sudo -n efibootmgr --delete-bootnext >/dev/null
+fi
